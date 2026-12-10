@@ -1,6 +1,13 @@
 # FinanceTrack — Aplikasi Manajemen Keuangan Mahasiswa
 
-FinanceTrack adalah aplikasi web pencatatan keuangan pribadi dan pemantauan anggaran yang dirancang khusus untuk kebutuhan mahasiswa. Aplikasi ini dibangun dengan arsitektur bersih menggunakan HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js, serta backend PHP 8+ dengan database MySQL/MariaDB menggunakan PDO dan Prepared Statements.
+FinanceTrack adalah aplikasi web pencatatan keuangan pribadi dan pemantauan anggaran yang dirancang khusus untuk kebutuhan mahasiswa. Aplikasi ini dibangun dengan tema **Light Glassmorphism** menggunakan HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js, serta backend PHP 8+ dengan database MySQL/MariaDB menggunakan PDO dan Prepared Statements.
+
+## 🌐 Demo Online & Dokumentasi Tugas
+
+- **Live Demo:** [https://financial-tracking.freedev.app/](https://financial-tracking.freedev.app/)
+- **Akun Demo:** `demo@financetrack.test` / `Demo123!`
+- **Dokumentasi Perancangan (Milestone 1):** [docs/PERANCANGAN.md](docs/PERANCANGAN.md) *(Struktur Menu, User Flow, ER-D Mermaid.js, Google Stitch & Figma)*
+- **Master Layout Template (Milestone 2):** [layout.html](layout.html)
 
 ---
 
@@ -55,6 +62,8 @@ Skrip ini akan otomatis membuat database `financetrack_db`, tabel `users`, `cate
 - `pages/transaksi.php` — Tabel master data transaksi dengan filter, pencarian, dan paginasi
 - `pages/form-transaksi.php` — Form tambah dan edit transaksi beserta pratinjau langsung & upload bukti
 - `pages/anggaran.php` — Manajemen batas anggaran per kategori & pemantauan progres realisasi
+- `pages/kategori.php` — Master data kategori pemasukan dan pengeluaran
+- `pages/metode-pembayaran.php` — Master data metode pembayaran (Kas, E-Wallet, Bank)
 - `pages/laporan.php` — Laporan keuangan berkala, skor kesehatan keuangan, dan ekspor data CSV
 - `pages/pengaturan.php` — Preferensi akun, reset data demo, dan logout sesi
 - `api/` — Endpoint RESTful API untuk operasi CRUD terisolasi per sesi user
