@@ -4,6 +4,11 @@
  * Digunakan untuk menginisialisasi atau mereset database financetrack_db
  */
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('Akses ditolak: skrip migrasi hanya dapat dijalankan melalui CLI.');
+}
+
 require_once __DIR__ . '/../config/database.php';
 
 echo "=== FinanceTrack Database Migration ===\n";

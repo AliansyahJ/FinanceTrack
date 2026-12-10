@@ -372,6 +372,18 @@ if (!empty($bootstrapData['budgets'])) {
                 </div>
               </div>
             </div>
+
+            <!-- Footer & Shortcut Tren sesuai Desain Stitch -->
+            <div class="trend-card__footer d-flex flex-wrap align-items-center justify-content-between" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--surface-container);gap:12px;font-size:var(--text-body-sm);color:var(--text-secondary)">
+              <div class="d-flex align-items-center" style="gap:6px">
+                <span class="material-symbols-outlined" style="font-size:18px;color:var(--secondary)" aria-hidden="true">check_circle</span>
+                <span>Pencatatan keuangan aktif untuk mahasiswa &amp; personal.</span>
+              </div>
+              <a class="d-inline-flex align-items-center text-decoration-none" href="laporan.php" style="gap:4px;font-weight:600;color:var(--primary);font-size:var(--text-label-md)">
+                Lihat Grafik Lengkap
+                <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -563,10 +575,10 @@ if (!empty($bootstrapData['budgets'])) {
         var pct = FinanceTrack.Utils.percent(item.nilai, totalExpense);
         komposisi.insertAdjacentHTML("beforeend",
           '<li class="composition-list__item">' +
-            '<span class="composition-list__name">' +
+            '<div class="composition-list__name">' +
               '<span class="composition-list__dot" style="background:' + item.warna + '"></span>' +
-              esc(item.nama) +
-            '</span>' +
+              '<span class="composition-list__title" title="' + esc(item.nama) + '">' + esc(item.nama) + '</span>' +
+            '</div>' +
             '<span class="composition-list__value">' + esc(FinanceTrack.Utils.formatRupiah(item.nilai)) + '</span>' +
             '<span class="composition-list__pct">' + pct + '%</span>' +
           '</li>'

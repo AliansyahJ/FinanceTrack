@@ -369,7 +369,7 @@ $expensePct = !empty($summary['totalAnggaran']) ? round(($summary['pengeluaran']
           <section class="card card--pad" aria-labelledby="data-heading">
             <h2 class="section-title" id="data-heading">Kelola Data</h2>
             <p class="page-subtitle" style="margin-bottom:var(--space-lg)">
-              Seluruh data FinanceTrack saat ini bersifat lokal (mock).
+              Seluruh data transaksi dan anggaran Anda tersimpan di database MySQL.
             </p>
 
             <div class="stack stack--sm">
@@ -430,7 +430,7 @@ $expensePct = !empty($summary['totalAnggaran']) ? round(($summary['pengeluaran']
             </div>
             <p class="text-secondary" style="font-size:var(--text-xs);margin-top:var(--space-md)">
               FinanceTrack adalah aplikasi pelacak keuangan pribadi untuk mahasiswa.
-              Semua data pada versi ini tersimpan di browser dan dapat dihapus sewaktu-waktu.
+              Seluruh data transaksi dan anggaran tersimpan di database server PHP &amp; MySQL.
             </p>
           </section>
 

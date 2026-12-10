@@ -104,9 +104,24 @@ function seedRealisticStudentData(): void {
         ['user_id' => $userId, 'category_id' => 'internet', 'amount' => 60000.00, 'period_month' => 8, 'period_year' => 2026, 'notes' => 'Kuota belajar'],
     ];
 
+    // Hitung peta pergeseran bulan agar data demo selalu relatif terhadap bulan berjalan
+    $baseFirstDay = new DateTimeImmutable(date('Y-m-01'));
+    $monthOffsetMap = [
+        '2026-10' => 0,
+        '2026-09' => 1,
+        '2026-08' => 2,
+        '2026-07' => 3,
+        '2026-06' => 4,
+        '2026-05' => 5,
+    ];
+
     $insBg = $pdo->prepare("INSERT INTO budgets (user_id, category_id, amount, period_month, period_year, notes) 
                             VALUES (:user_id, :category_id, :amount, :period_month, :period_year, :notes)");
     foreach ($budgets as $b) {
+        $offset = max(0, 10 - (int)$b['period_month']);
+        $targetMonth = $baseFirstDay->modify("-{$offset} months");
+        $b['period_month'] = (int)$targetMonth->format('n');
+        $b['period_year']  = (int)$targetMonth->format('Y');
         $insBg->execute($b);
     }
     echo "[OK] Anggaran mahasiswa menengah berhasil disimpan (" . count($budgets) . " pos anggaran)\n";
@@ -969,12 +984,19 @@ function seedRealisticStudentData(): void {
                            VALUES (:user_id, :category_id, :type, :amount, :date, :time, :desc, :method, :notes)");
 
     foreach ($transactions as $t) {
+        $origYm = substr($t['date'], 0, 7);
+        $origDay = (int)substr($t['date'], 8, 2);
+        $offset = $monthOffsetMap[$origYm] ?? 0;
+        $targetMonth = $baseFirstDay->modify("-{$offset} months");
+        $clampedDay = min($origDay, (int)$targetMonth->format('t'));
+        $shiftedDate = $targetMonth->format('Y-m-') . str_pad((string)$clampedDay, 2, '0', STR_PAD_LEFT);
+
         $insTx->execute([
             ':user_id' => $userId,
             ':category_id' => $t['category_id'],
             ':type' => $t['type'],
             ':amount' => $t['amount'],
-            ':date' => $t['date'],
+            ':date' => $shiftedDate,
             ':time' => $t['time'],
             ':desc' => $t['desc'],
             ':method' => $t['method'],
@@ -998,17 +1020,18 @@ function seedRealisticStudentData(): void {
     echo "Total Pengeluaran (Semua Bulan): Rp " . number_format($sum['total_expense'], 0, ',', '.') . "\n";
     echo "Sisa Saldo Kas: Rp " . number_format($sum['total_income'] - $sum['total_expense'], 0, ',', '.') . "\n";
 
-    // Cek Oktober 2026
-    $octStmt = $pdo->prepare("SELECT 
-        SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as oct_income,
-        SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) as oct_expense
-        FROM transactions WHERE user_id = :uid AND transaction_date LIKE '2026-10%'");
-    $octStmt->execute([':uid' => $userId]);
-    $oct = $octStmt->fetch(PDO::FETCH_ASSOC);
+    // Cek Bulan Berjalan
+    $curYm = $baseFirstDay->format('Y-m');
+    $curStmt = $pdo->prepare("SELECT 
+        SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as cur_income,
+        SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) as cur_expense
+        FROM transactions WHERE user_id = :uid AND transaction_date LIKE :ym");
+    $curStmt->execute([':uid' => $userId, ':ym' => $curYm . '%']);
+    $cur = $curStmt->fetch(PDO::FETCH_ASSOC);
 
-    echo "Pemasukan Oktober 2026: Rp " . number_format($oct['oct_income'], 0, ',', '.') . "\n";
-    echo "Pengeluaran Oktober 2026 (s/d tgl 14): Rp " . number_format($oct['oct_expense'], 0, ',', '.') . "\n";
-    echo "Surplus Kas Oktober 2026: Rp " . number_format($oct['oct_income'] - $oct['oct_expense'], 0, ',', '.') . "\n";
+    echo "Pemasukan Bulan Ini ({$curYm}): Rp " . number_format($cur['cur_income'], 0, ',', '.') . "\n";
+    echo "Pengeluaran Bulan Ini ({$curYm}): Rp " . number_format($cur['cur_expense'], 0, ',', '.') . "\n";
+    echo "Surplus Kas Bulan Ini: Rp " . number_format($cur['cur_income'] - $cur['cur_expense'], 0, ',', '.') . "\n";
     echo "=== Seeding Selesai dengan Sukses ===\n";
 }
 

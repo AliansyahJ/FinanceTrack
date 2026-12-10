@@ -7,6 +7,17 @@ Options -Indexes
 # Set Default Charset
 AddDefaultCharset UTF-8
 
+# Protect sensitive files (.env, .git, SQL dumps, docs, logs) on shared hosting
+<FilesMatch "(^\.|\.(sql|md|log|bak|env|example)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 # PHP Settings for Uploads
 <IfModule mod_php.c>
     php_value upload_max_filesize 5M

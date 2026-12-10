@@ -1,57 +1,67 @@
-# IDE & Editor
+# IDE, Editor & AI Assistants
 .vscode/
 .idea/
 *.swp
 *.swo
 .agents/
+.claude/
+.gemini/
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Node.js (Testing & Tooling)
+# Node.js & Testing Artifacts
 node_modules/
 package.json
 package-lock.json
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+test-results/
+.playwright-mcp/
 
-# Scratch & Temporary Testing
+# Scratch, Temp & Logs
 scratch/
+tmp/
+*.tmp
+*.bak
+*.log
 
-# Build outputs
+# Build Outputs
 dist/
 build/
 *.min.css
 *.min.js
 
-# Environment
+# Environment & Local Config
 .env
 .env.local
 .env.*.local
 
-# Logs
-*.log
-
-# Project specific - excluded per user request
-AGENTS.md
-PERANCANGAN.md
-scripts/
-plan.md
-stitch_financetrack_app_wireframes/
-docs/archive_milestone2/
-database/backup_*.sql
-final_budget_git_demo_report.md
-financetrack_demo_checklist.md
-
-# Uploads
-uploads/*
-!uploads/.gitkeep
-!uploads/**/.gitkeep
-
 # Cookies / Session
 cookie.txt
 cookies.txt
-*.tmp
-*.bak
+
+# Uploads (pertahankan struktur folder via .gitkeep, abaikan file upload pengguna)
+uploads/**
+!uploads/**/
+!uploads/**/.gitkeep
+
+# Internal Docs, Assignment Prompts, Scripts & Migration Exports (excluded from GitHub)
+AGENTS.md
+PERANCANGAN.md
+plan.md
+tugas.md
+SKRIP_PRESENTASI.md
+TELEPROMPTER.txt
+JAWABAN_UTS_MANAJEMEN_PROYEK.md
+UTS Manajemen Proyek.docx
+final_budget_git_demo_report.md
+financetrack_demo_checklist.md
+scripts/
+migration_package/
+stitch_financetrack_app_wireframes/
+docs/archive_milestone2/
+database/backup_*.sql
+database/infinityfree_ready.sql

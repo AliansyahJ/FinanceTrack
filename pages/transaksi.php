@@ -8,28 +8,16 @@ $userRole = htmlspecialchars($currentUser['role'] ?? 'Mahasiswa');
 $userAvatar = htmlspecialchars($currentUser['avatar_initials'] ?? 'FP');
 $userEmail = htmlspecialchars($currentUser['email'] ?? 'demo@financetrack.test');
 $bootstrapData = getDatabaseBootstrapData((int)$currentUser['id']);
-$summary = $bootstrapData['summary'] ?? ['saldo' => 0, 'pemasukan' => 0, 'pengeluaran' => 0, 'periode' => 'Oktober ' . date('Y')];
-$netCash = $summary['pemasukan'] - $summary['pengeluaran'];
-?>
-<?php
-require_once __DIR__ . '/../auth/middleware.php';
-require_once __DIR__ . '/../database/bootstrap.php';
-requireAuth();
-$currentUser = getCurrentUser();
-$userName = htmlspecialchars($currentUser['name'] ?? 'Fikri Juana');
-$userRole = htmlspecialchars($currentUser['role'] ?? 'Mahasiswa');
-$userAvatar = htmlspecialchars($currentUser['avatar_initials'] ?? 'FP');
-$userEmail = htmlspecialchars($currentUser['email'] ?? 'demo@financetrack.test');
-$bootstrapData = getDatabaseBootstrapData((int)$currentUser['id']);
 $summary = $bootstrapData['summary'] ?? [
     'saldo' => 0,
     'pemasukan' => 0,
     'pengeluaran' => 0,
     'sisaAnggaran' => 0,
     'totalAnggaran' => 3200000,
-    'periode' => 'Oktober ' . date('Y'),
+    'periode' => date('F Y'),
     'hariDalamBulan' => (int)date('t')
 ];
+$netCash = ($summary['pemasukan'] ?? 0) - ($summary['pengeluaran'] ?? 0);
 $expensePct = !empty($summary['totalAnggaran']) ? round(($summary['pengeluaran'] / $summary['totalAnggaran']) * 100) : 0;
 ?>
 <!DOCTYPE html>

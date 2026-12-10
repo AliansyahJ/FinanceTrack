@@ -4,12 +4,66 @@
  * Menggunakan PDO dengan Prepared Statements & Exception Mode
  */
 
-// Konfigurasi Database (Default untuk XAMPP)
-define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
-define('DB_PORT', getenv('DB_PORT') ?: '3306');
-define('DB_NAME', getenv('DB_NAME') ?: 'financetrack_db');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
+/**
+ * Muat variabel lingkungan dari file .env di root proyek (jika ada).
+ * Berguna untuk deployment hosting tanpa perlu mengubah file kode ini.
+ */
+(static function (): void {
+    $envPath = __DIR__ . '/../.env';
+    if (!is_file($envPath) || !is_readable($envPath)) {
+        return;
+    }
+    $lines = file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        return;
+    }
+    $canPutenv = function_exists('putenv');
+    foreach ($lines as $line) {
+        $trimmed = trim($line);
+        if ($trimmed === '' || $trimmed[0] === '#' || strpos($trimmed, '=') === false) {
+            continue;
+        }
+        [$key, $val] = explode('=', $trimmed, 2);
+        $key = trim($key);
+        $val = trim($val);
+        if (strlen($val) >= 2 && (($val[0] === '"' && substr($val, -1) === '"') || ($val[0] === "'" && substr($val, -1) === "'"))) {
+            $val = substr($val, 1, -1);
+        }
+        if ($key !== '' && !isset($_ENV[$key]) && !isset($_SERVER[$key]) && getenv($key) === false) {
+            $_ENV[$key] = $val;
+            $_SERVER[$key] = $val;
+            if ($canPutenv) {
+                @putenv("{$key}={$val}");
+            }
+        }
+    }
+})();
+
+$ftEnv = static function (string $key, string $default): string {
+    if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+        return (string)$_ENV[$key];
+    }
+    if (isset($_SERVER[$key]) && $_SERVER[$key] !== '') {
+        return (string)$_SERVER[$key];
+    }
+    $val = getenv($key);
+    if ($val !== false && $val !== '') {
+        return (string)$val;
+    }
+    return $default;
+};
+
+// Zona waktu default aplikasi (WIB / Asia/Jakarta) agar konsisten di server hosting
+if (function_exists('date_default_timezone_set')) {
+    date_default_timezone_set($ftEnv('APP_TIMEZONE', 'Asia/Jakarta'));
+}
+
+// Konfigurasi Database (.env / environment variable, fallback default XAMPP)
+define('DB_HOST', $ftEnv('DB_HOST', '127.0.0.1'));
+define('DB_PORT', $ftEnv('DB_PORT', '3306'));
+define('DB_NAME', $ftEnv('DB_NAME', 'financetrack_db'));
+define('DB_USER', $ftEnv('DB_USER', 'root'));
+define('DB_PASS', $_ENV['DB_PASS'] ?? $_SERVER['DB_PASS'] ?? (getenv('DB_PASS') !== false ? (string)getenv('DB_PASS') : ''));
 
 /**
  * Mendapatkan koneksi PDO ke database MySQL

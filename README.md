@@ -20,12 +20,14 @@ C:\xampp\htdocs\FinanceTrack\
 *(Atau buat direktori junction/symlink jika folder berada di lokasi lain).*
 
 ### 3. Konfigurasi Database
-Konfigurasi database berada di file `config/database.php`. Pengaturan bawaan telah disesuaikan dengan kredensial default XAMPP:
+Konfigurasi database berada di file `config/database.php` yang mendukung file `.env` (opsional, untuk deployment hosting) dengan pengaturan bawaan default XAMPP:
 - **Host:** `127.0.0.1`
 - **Port:** `3306`
 - **Nama Database:** `financetrack_db`
 - **User:** `root`
 - **Password:** *(kosong)*
+
+Jika di-deploy ke hosting (mis. InfinityFree / cPanel), salin `.env.example` menjadi `.env` lalu sesuaikan kredensial database hosting Anda tanpa perlu mengubah kode sumber.
 
 ### 4. Migrasi Skema & Data Awal (Seed)
 Jalankan skrip migrasi database melalui terminal/command prompt:

@@ -330,11 +330,6 @@ $pctAnggaran = $totAnggaran > 0 ? round(($sisAnggaran / $totAnggaran) * 100) : 0
       <h2 class="modal__title" id="method-modal-title">Metode Pembayaran</h2>
       <form id="method-form" class="stack" style="margin-top:var(--space-md)">
         <input type="hidden" id="method-id" name="id">
-        <div class="field" id="method-id-display-container" style="display:none">
-          <label class="field__label" for="method-id-display">ID Sistem (Kode Unik)</label>
-          <input type="text" class="input" id="method-id-display" readonly style="background:var(--surface-alt);color:var(--text-secondary);cursor:not-allowed;font-family:var(--font-mono, monospace);font-size:var(--text-xs)" title="ID sistem unik permanen">
-          <p class="field__help" style="font-size:11px;color:var(--text-muted);margin-top:2px">ID sistem digunakan otomatis untuk relasi pencatatan transaksi.</p>
-        </div>
         <div class="field">
           <label class="field__label" for="method-name">Nama Metode Pembayaran <span class="field__required">*</span></label>
           <input type="text" class="input" id="method-name" name="name" placeholder="Misal: GoPay, Bank BCA, ShopeePay" required>
@@ -473,7 +468,7 @@ $pctAnggaran = $totAnggaran > 0 ? round(($sisAnggaran / $totAnggaran) * 100) : 0
           '<div class="table-wrap">' +
           '<table class="table">' +
             '<caption class="visually-hidden">Daftar lengkap metode pembayaran transaksi</caption>' +
-            '<thead><tr><th scope="col">Metode Pembayaran</th><th scope="col">Jenis / Tipe</th><th scope="col">ID Sistem</th><th scope="col">Transaksi Terkait</th><th scope="col" style="text-align:right">Aksi</th></tr></thead>' +
+            '<thead><tr><th scope="col">Metode Pembayaran</th><th scope="col">Jenis / Tipe</th><th scope="col">Transaksi Terkait</th><th scope="col" style="text-align:right">Aksi</th></tr></thead>' +
             '<tbody>' +
               list.map(function (m) {
                 var txCount = (D.transactions || []).filter(function(t) { return t.metode === m.id; }).length;
@@ -488,7 +483,6 @@ $pctAnggaran = $totAnggaran > 0 ? round(($sisAnggaran / $totAnggaran) * 100) : 0
                       '<p class="cell-identity__sub" style="margin:0;font-size:11px;color:var(--text-secondary)">' + esc(typeLabel) + '</p>' +
                     '</div></div></td>' +
                   '<td>' + getTypeBadge(effective) + '</td>' +
-                  '<td><code>' + esc(m.id) + '</code></td>' +
                   '<td><span class="badge ' + (txCount > 0 ? 'badge--primary' : 'badge--muted') + '">' + txCount + ' mutasi</span></td>' +
                   '<td style="text-align:right;white-space:nowrap">' +
                     '<button type="button" class="btn btn--icon btn--ghost" data-edit-method="'+esc(m.id)+'" aria-label="Edit Metode" title="Edit"><span class="material-symbols-outlined icon-sm">edit</span></button>' +
@@ -620,17 +614,11 @@ $pctAnggaran = $totAnggaran > 0 ? round(($sisAnggaran / $totAnggaran) * 100) : 0
 
       function openMethodModal(id) {
         methodForm.reset();
-        var idContainer = document.getElementById("method-id-display-container");
-        var idDisplay = document.getElementById("method-id-display");
         if (id) {
           var method = (D.paymentMethods || []).find(function(m) { return String(m.id) === String(id); });
           if (method) {
             document.getElementById("method-modal-title").textContent = "Edit Metode Pembayaran";
             document.getElementById("method-id").value = method.id;
-            if (idContainer && idDisplay) {
-              idContainer.style.display = "block";
-              idDisplay.value = method.id;
-            }
             document.getElementById("method-name").value = method.nama || method.name || "";
             document.getElementById("method-type").value = getEffectiveType(method);
             document.getElementById("method-icon").value = method.icon || "account_balance_wallet";
@@ -639,7 +627,6 @@ $pctAnggaran = $totAnggaran > 0 ? round(($sisAnggaran / $totAnggaran) * 100) : 0
         } else {
           document.getElementById("method-modal-title").textContent = "Tambah Metode Pembayaran Baru";
           document.getElementById("method-id").value = "";
-          if (idContainer) idContainer.style.display = "none";
           document.getElementById("method-icon").value = "account_balance_wallet";
           document.getElementById("method-color").value = "#0284c7";
           if (mSearch) mSearch.value = "";
